@@ -292,6 +292,13 @@ img {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2rem;
+    margin-top: 2rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
 }
 
 .card {
@@ -418,9 +425,145 @@ tr:last-child td {
     .card {
         padding: 1.5rem;
     }
+}
 
-    /* On mobile, let the form be one column */
-    #addStudentDashboardForm {
-        grid-template-columns: 1fr !important;
+
+
+
+
+/* Dashboard Specifics */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+/* Form grid: responsive columns that collapse naturally */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+/* Form groups & controls: improved spacing for small screens */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* ensure inputs always fill their column and remain touch-friendly */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: var(--transition);
+    line-height: 1.2;
+}
+
+/* action row for form buttons */
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 0.25rem;
+}
+
+/* make action buttons stack on small screens */
+.form-actions .btn {
+    min-width: 140px;
+}
+
+/* Card & auth improvements for smaller viewports */
+.auth-card {
+    max-width: 720px;
+    width: 100%;
+    margin: 2rem auto;
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+}
+
+/* Reduce table min-width so it fits smaller screens better */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+/* Small-screen tweaks */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        gap: 1rem;
+    }
+
+    .auth-card {
+        padding: 1.75rem;
+    }
+}
+
+@media (max-width: 880px) {
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+    }
+
+    .form-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .auth-card {
+        margin: 1rem;
+        padding: 1.25rem;
+        border-radius: 12px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .table-wrapper {
+        border-radius: 10px;
+    }
+
+    table {
+        min-width: 480px;
+    }
+}
+
+.form-inline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: end;
+}
+
+@media (max-width: 768px) {
+    .form-inline {
+        grid-template-columns: 1fr;
     }
 }
