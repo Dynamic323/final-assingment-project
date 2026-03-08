@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EduManage</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">EduManage</div>
+            <div class="nav-links">
+                <span id="welcomeName" style="color: var(--text-main); font-weight: 500;">Admin</span>
+                <button id="logoutBtn" class="btn btn-outline"
+                    style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding: 2rem 1rem;">
+        <header style="margin-bottom: 2rem;">
+            <h1 style="font-size: 1.75rem; color: #0f172a;">Student Management Dashboard</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Manage your student records efficiently from a
+                single place.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Add Student Form Card -->
+            <section class="card">
+                <h2 class="card-title">Register New Student</h2>
+                <form id="addStudentDashboardForm"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="studentName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Matric Number</label>
+                        <input type="text" id="matricNumber" placeholder="MAT/2026/001" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" id="department" placeholder="Computer Science" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Level</label>
+                        <select id="level" required>
+                            <option value="">Select Level</option>
+                            <option value="100 Level">100 Level</option>
+                            <option value="200 Level">200 Level</option>
+                            <option value="300 Level">300 Level</option>
+                            <option value="400 Level">400 Level</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="studentEmail" placeholder="student@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phoneNumber" placeholder="080 0000 0000" required>
+                    </div>
+                    <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; padding-top: 0.5rem;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">Add Student
+                            Record</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Students List Card -->
+            <section class="card">
+                <h2 class="card-title">Registered Students</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Matric Number</th>
+                                <th>Department</th>
+                                <th>Level</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Dynamic content via script.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer style="padding: 3rem 0; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+        <p>&copy; 2026 EduManage SMS. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
