@@ -11,78 +11,83 @@
 <body>
     <nav class="navbar">
         <div class="container">
-            <div class="logo">EduManage</div>
-            <div class="nav-links">
-                <a href="index.html">Home</a>
+            <a href="index.html" class="logo">EduManage</a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="active">Home</a>
                 <a href="login.html">Login</a>
                 <a href="signup.html" class="btn btn-primary">Sign Up</a>
             </div>
+
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
     <main>
-        <!-- Improved Hero Section -->
+        <!-- Hero Section -->
         <section class="hero">
             <div class="container">
                 <div class="hero-content">
-                    <h1>Smart Student <span style="color: var(--primary-color);">Data Management</span></h1>
-                    <p>A comprehensive and simplified solution for tracking, managing, and analyzing student information
-                        with modern design and ease of use.</p>
-                    <div style="display: flex; gap: 1rem;">
-                        <a href="signup.html" class="btn btn-primary" style="padding: 0.8rem 2rem;">Get Started
-                            Today</a>
-                        <a href="#features" class="btn btn-outline" style="padding: 0.8rem 2rem;">Explore Features</a>
+                    <h1>Smart student data <span style="color: var(--primary-color);">management.</span></h1>
+                    <p>Track, manage, and analyze student records with a simplified, intuitive tool designed for modern
+                        institutions.</p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="signup.html" class="btn btn-primary">Get Started Now</a>
+                        <a href="#features" class="btn btn-outline">Explore Features</a>
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="assets/hero.png" alt="Dashboard Illustration">
+                    <img src="assets/hero.png" alt="EduManage Dashboard Preview">
                 </div>
             </div>
         </section>
 
-        <!-- Features using Flexbox -->
+        <!-- Features -->
         <section id="features" class="section">
             <div class="container">
-                <div style="text-align: center; margin-bottom: 4rem;">
-                    <h2 class="section-title">Why Choose EduManage?</h2>
-                    <p class="section-text">The perfect platform for beginners to manage academic records.</p>
+                <div style="text-align: center; margin-bottom: 5rem;">
+                    <h2 class="section-title">Why choose EduManage?</h2>
+                    <p style="color: var(--text-muted); font-size: 1.125rem;">The ultimate learning project for modern
+                        web developers.</p>
                 </div>
 
-                <!-- Flex Row 1 -->
-                <div class="flex-row">
+                <div class="flex-row" style="margin-bottom: 8rem;">
                     <div class="flex-col">
-                        <h3 class="section-title">Efficient Record Keeping</h3>
-                        <p class="section-text">Register students in seconds and keep all their details in one secure
-                            place. Our intuitive interface ensures you never lose track of important information.</p>
-                        <ul style="color: var(--text-muted); margin-bottom: 2rem;">
-                            <li style="margin-bottom: 0.5rem;">✓ Easy registration flow</li>
-                            <li style="margin-bottom: 0.5rem;">✓ Dynamic record updates</li>
-                            <li style="margin-bottom: 0.5rem;">✓ Clean data organization</li>
+                        <h3 class="section-title">Efficient records at your fingertips.</h3>
+                        <p class="section-text">Create, edit, and manage student data in seconds. Our single-page
+                            architecture ensures you see updates in real-time without refreshing.</p>
+                        <ul style="list-style: none; color: var(--text-muted);">
+                            <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;"><span
+                                    style="color: var(--success); font-weight: bold;">✓</span> Rapid data entry</li>
+                            <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;"><span
+                                    style="color: var(--success); font-weight: bold;">✓</span> Instant table updates
+                            </li>
+                            <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;"><span
+                                    style="color: var(--success); font-weight: bold;">✓</span> Clean, searchable
+                                interface</li>
                         </ul>
-                        <a href="signup.html" class="btn btn-primary">Try it now</a>
                     </div>
                     <div class="flex-col">
-                        <div class="placeholder-img"
-                            style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #166534;">
-                            Data Visualized
+                        <div class="placeholder-img" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                            Modern UI Focus
                         </div>
                     </div>
                 </div>
 
-                <!-- Flex Row 2 (Reverse) -->
                 <div class="flex-row reverse">
                     <div class="flex-col">
-                        <h3 class="section-title">Built for Beginners</h3>
-                        <p class="section-text">EduManage is designed specifically as a starting point for frontend
-                            developers. Learn how to handle forms, handle arrays, and manipulate the DOM effectively.
-                        </p>
-                        <p class="section-text">Every part of this project uses standard HTML, CSS, and Vanilla
-                            JavaScript conventions that are easy to dissect and learn from.</p>
+                        <h3 class="section-title">Built for learning.</h3>
+                        <p class="section-text">EduManage is crafted to help beginners master fundamental frontend
+                            skills like CSS Flexbox, semantic HTML, and dynamic DOM manipulation.</p>
+                        <a href="signup.html" class="btn btn-primary">Start Building</a>
                     </div>
                     <div class="flex-col">
-                        <div class="placeholder-img"
-                            style="background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); color: #9a3412;">
-                            Learning Resources
+                        <div class="placeholder-img" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            Developer Experience
                         </div>
                     </div>
                 </div>
@@ -90,35 +95,43 @@
         </section>
     </main>
 
-    <footer style="padding: 4rem 0; border-top: 1px solid var(--border); background-color: var(--bg-white);">
+    <footer style="background: var(--bg-white); border-top: 1px solid var(--border); padding: 5rem 0 3rem;">
         <div class="container">
-            <div style="display: flex; justify-content: space-between; align-items: start;">
-                <div>
-                    <div class="logo" style="margin-bottom: 1rem;">EduManage</div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 300px;">Empowering administrators
-                        with simple tools for academic excellence.</p>
+            <div
+                style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3rem; margin-bottom: 3rem;">
+                <div style="flex: 1; min-width: 250px;">
+                    <div class="logo" style="margin-bottom: 1.25rem;">EduManage</div>
+                    <p style="color: var(--text-muted); font-size: 0.9375rem; max-width: 320px;">Streamlining academic
+                        data with professional design and developer-friendly code.</p>
                 </div>
-                <div style="display: flex; gap: 4rem;">
+                <div style="display: flex; gap: 4rem; flex-wrap: wrap;">
                     <div>
-                        <h4 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem;">PROJECT</h4>
-                        <ul style="color: var(--text-muted); font-size: 0.85rem; line-height: 2;">
-                            <li>About</li>
-                            <li>Documentation</li>
-                            <li>Source Code</li>
+                        <h4
+                            style="font-size: 0.875rem; color: var(--text-main); margin-bottom: 1.25rem; font-weight: 700;">
+                            NAVIGATION</h4>
+                        <ul
+                            style="list-style: none; color: var(--text-muted); font-size: 0.9375rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="signup.html">Signup</a></li>
                         </ul>
                     </div>
                     <div>
-                        <h4 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem;">AUTHORS</h4>
-                        <ul style="color: var(--text-muted); font-size: 0.85rem; line-height: 2;">
-                            <li>Tutorial Team</li>
-                            <li>Contact Support</li>
+                        <h4
+                            style="font-size: 0.875rem; color: var(--text-main); margin-bottom: 1.25rem; font-weight: 700;">
+                            RESOURCES</h4>
+                        <ul
+                            style="list-style: none; color: var(--text-muted); font-size: 0.9375rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li>Tutorial</li>
+                            <li>Documentation</li>
+                            <li>Help Center</li>
                         </ul>
                     </div>
                 </div>
             </div>
             <div
-                style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.8rem;">
-                <p>&copy; 2026 EduManage SMS. All rights reserved.</p>
+                style="padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.875rem;">
+                &copy; 2026 EduManage SMS. Simplified with excellence.
             </div>
         </div>
     </footer>

@@ -11,31 +11,37 @@
 <body>
     <nav class="navbar">
         <div class="container">
-            <div class="logo">EduManage</div>
-            <div class="nav-links">
-                <span id="welcomeName" style="color: var(--text-main); font-weight: 500;">Admin</span>
-                <button id="logoutBtn" class="btn btn-outline"
-                    style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Logout</button>
+            <a href="index.html" class="logo">EduManage</a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <span id="welcomeName" style="color: var(--primary-color); font-weight: 700;">Admin</span>
+                <button id="logoutBtn" class="btn btn-outline" style="padding: 0.5rem 1rem;">Logout</button>
             </div>
+
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
-    <main class="container" style="padding: 2rem 1rem;">
-        <header style="margin-bottom: 2rem;">
-            <h1 style="font-size: 1.75rem; color: #0f172a;">Student Management Dashboard</h1>
-            <p style="color: var(--text-muted); font-size: 0.95rem;">Manage your student records efficiently from a
-                single place.</p>
+    <main class="container section">
+        <header style="margin-bottom: 3rem;">
+            <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem;">Student Dashboard</h1>
+            <p style="color: var(--text-muted);">Manage your institution's records from one central interface.</p>
         </header>
 
         <div class="dashboard-grid">
-            <!-- Add Student Form Card -->
+            <!-- Form Card -->
             <section class="card">
-                <h2 class="card-title">Register New Student</h2>
+                <div class="card-title">Registration Form</div>
                 <form id="addStudentDashboardForm"
-                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem;">
+                    style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
                     <div class="form-group">
                         <label>Full Name</label>
-                        <input type="text" id="studentName" placeholder="Full Name" required>
+                        <input type="text" id="studentName" placeholder="e.g. John Doe" required>
                     </div>
                     <div class="form-group">
                         <label>Matric Number</label>
@@ -63,21 +69,22 @@
                         <label>Phone Number</label>
                         <input type="tel" id="phoneNumber" placeholder="080 0000 0000" required>
                     </div>
-                    <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; padding-top: 0.5rem;">
-                        <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">Add Student
-                            Record</button>
+                    <div
+                        style="grid-column: 1 / -1; display: flex; justify-content: flex-end; padding-top: 1rem; border-top: 1px solid var(--border);">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2.5rem;">Register
+                            Student</button>
                     </div>
                 </form>
             </section>
 
-            <!-- Students List Card -->
+            <!-- Table Card -->
             <section class="card">
-                <h2 class="card-title">Registered Students</h2>
+                <div class="card-title">Active Student Records</div>
                 <div class="table-wrapper">
                     <table>
                         <thead>
                             <tr>
-                                <th>Name</th>
+                                <th>Student Name</th>
                                 <th>Matric Number</th>
                                 <th>Department</th>
                                 <th>Level</th>
@@ -87,7 +94,7 @@
                             </tr>
                         </thead>
                         <tbody id="studentTableBody">
-                            <!-- Dynamic content via script.js -->
+                            <!-- Populated via script.js -->
                         </tbody>
                     </table>
                 </div>
@@ -95,8 +102,9 @@
         </div>
     </main>
 
-    <footer style="padding: 3rem 0; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
-        <p>&copy; 2026 EduManage SMS. All rights reserved.</p>
+    <footer
+        style="margin-top: 5rem; padding: 3rem 0; text-align: center; color: var(--text-muted); border-top: 1px solid var(--border);">
+        <p>&copy; 2026 EduManage SMS. Unified Student Administration.</p>
     </footer>
 
     <script src="js/script.js"></script>
