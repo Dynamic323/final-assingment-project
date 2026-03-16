@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | EduManage</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">EduManage</a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+                <a href="contact.html" class="active">Contact</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="auth-card" style="max-width: 600px;">
+            <h2 style="margin-bottom: 0.5rem; font-size: 1.5rem;">Get in Touch</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Have questions? We'd love to
+                hear from you. Send us a message and we'll respond as soon as possible.</p>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="contactName" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="contactEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="contactSubject" placeholder="How can we help?" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="contactMessage" placeholder="Your message here..." rows="5"
+                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.9375rem; resize: vertical;"
+                        required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; justify-content: center; margin-top: 0.5rem;">Send Message</button>
+            </form>
+        </div>
+    </main>
+
+    <footer
+        style="background: var(--bg-white); border-top: 1px solid var(--border); padding: 5rem 0 3rem; margin-top: 5rem;">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3rem; margin-bottom: 3rem;">
+                <div style="flex: 1; min-width: 250px;">
+                    <div class="logo" style="margin-bottom: 1.25rem;">EduManage</div>
+                    <p style="color: var(--text-muted); font-size: 0.9375rem; max-width: 320px;">Streamlining academic
+                        data with professional design and developer-friendly code.</p>
+                </div>
+                <div style="display: flex; gap: 4rem; flex-wrap: wrap;">
+                    <div>
+                        <h4
+                            style="font-size: 0.875rem; color: var(--text-main); margin-bottom: 1.25rem; font-weight: 700;">
+                            NAVIGATION</h4>
+                        <ul
+                            style="list-style: none; color: var(--text-muted); font-size: 0.9375rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="signup.html">Signup</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.875rem;">
+                &copy; 2026 EduManage SMS. Simplified with excellence.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
