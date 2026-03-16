@@ -1,18 +1,13 @@
 /**
- * Student Management System - Simplified Single Page Logic
+ * Student Management System - Simplified Logic
  */
-
-// Dummy in-memory data (Resets on page reload)
-let studentList = [
-    { id: 1, name: "Emmanuel Adebayo", matric: "MAT/2026/001", dept: "Computer Science", level: "400 Level", email: "emma@example.com", phone: "08012345678" }
-];
 
 document.addEventListener('DOMContentLoaded', () => {
 
     // Auth Logic (Simulated)
     const signupForm = document.getElementById('signupForm');
     const loginForm = document.getElementById('loginForm');
-    const logoutBtn = document.getElementById('logoutBtn');
+    const contactForm = document.getElementById('contactForm');
 
     if (signupForm) {
         signupForm.addEventListener('submit', (e) => {
@@ -31,18 +26,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (loginForm) {
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            window.location.href = 'dashboard.html';
+            alert('Login Successful! Redirecting to home...');
+            window.location.href = 'index.html';
         });
     }
 
-    if (logoutBtn) {
-        logoutBtn.addEventListener('click', () => {
-            window.location.href = 'login.html';
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+
+            console.log('Contact Form Submission:', { name, email, subject, message });
+
+            alert(`Thank you, ${name}! Your message has been sent. We'll get back to you soon.`);
+            contactForm.reset();
         });
     }
 
-    const addStudentForm = document.getElementById('addStudentDashboardForm');
-    const studentTableBody = document.getElementById('studentTableBody');
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
 
@@ -61,85 +65,4 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
-
-    // Initial render
-    if (studentTableBody) {
-        renderTable();
-    }
-
-    // Add Student
-    if (addStudentForm) {
-        addStudentForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            // Create new student object from form inputs
-            const newStudent = {
-                id: Date.now(),
-                name: document.getElementById('studentName').value,
-                matric: document.getElementById('matricNumber').value,
-                dept: document.getElementById('department').value,
-                level: document.getElementById('level').value,
-                email: document.getElementById('studentEmail').value,
-                phone: document.getElementById('phoneNumber').value
-            };
-
-            // Add to array
-            studentList.push(newStudent);
-
-            // Notification and UI update
-            alert('Student added successfully!');
-            addStudentForm.reset();
-            renderTable();
-        });
-    }
 });
-
-// Function to render the table rows dynamically
-function renderTable() {
-    const tableBody = document.getElementById('studentTableBody');
-    if (!tableBody) return;
-
-    tableBody.innerHTML = ''; // Clear existing table
-
-    if (studentList.length === 0) {
-        tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 2rem; color: var(--text-muted);">No student records found. Add one above!</td></tr>';
-        return;
-    }
-
-    // Loop through the data array
-    studentList.forEach((student) => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-            <td>${student.name}</td>
-            <td>${student.matric}</td>
-            <td>${student.dept}</td>
-            <td>${student.level}</td>
-            <td>${student.email}</td>
-            <td>${student.phone}</td>
-            <td class="action-btns">
-                <button class="btn btn-outline btn-sm" onclick="editStudent(${student.id})">Edit</button>
-                <button class="btn btn-outline btn-sm btn-danger" onclick="deleteStudent(${student.id})">Delete</button>
-            </td>
-        `;
-        tableBody.appendChild(row);
-    });
-}
-
-// Global functions for actions
-window.deleteStudent = (id) => {
-    if (confirm('Delete this record?')) {
-        studentList = studentList.filter(s => s.id !== id);
-        renderTable();
-    }
-};
-
-window.editStudent = (id) => {
-    const student = studentList.find(s => s.id === id);
-    if (!student) return;
-
-    const newName = prompt("Edit Student Name:", student.name);
-    if (newName) {
-        student.name = newName;
-        renderTable();
-    }
-};
